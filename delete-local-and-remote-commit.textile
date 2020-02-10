@@ -1,0 +1,56 @@
+I had modified my code recently and pushed it to remote. Later came to know that the recent commit had some issues and must be reverted with the contents in both local and in remote.
+
+Local Branch : npvrservice-production
+Remote Branch : remote/origin/npvrservice-production
+
+```$ git branch -vv
+master 21c293e [origin/master] Merge pull request #531 from npvrrm-rds
+npvr-migration-staging c4ecf7a [origin/npvrservice-production] adding npvrservice-production```
+
+From above given details, we can understand my latest commit is c4ecf7a and we want to remove this commit and its content from both local and remote.
+
+To remove a commit, we have already pushed to remote, first, we need to remove that commit locally and then push that change to remote. This is the logic what we are going to apply here.
+
+<b>Delete a local commit</b>
+
+```$ git log — pretty=oneline — abbrev-commit | head
+c4ecf7a adding npvrservice-production
+2190de8 updated main file (profile) to deploy service
+b5e52ba Remove logLevels```
+
+Here, c4ecf7a is the latest commit and we want to remove this. For ease of doing that, we use git rebase command.
+
+```$ git rebase -i HEAD~2```
+
+When we use this command, it will open up an editor page with our 2 latest commits. This is because, we have given HEAD~2 in rebase command. Let see how this look like,
+
+```1 pick 2190de8 updated main file (profile) to deploy service
+2 pick c4ecf7a adding npvrservice-production
+3 #
+4 # Commands:
+5 # p, pick = use commit
+6 # r, reword = use commit, but edit the commit message
+7 # e, edit = use commit, but stop for amending
+8 # s, squash = use commit, but meld into previous commit
+9 # f, fixup = like “squash”, but discard this commit’s log message
+10 # x, exec = run command (the rest of the line) using shell
+11 #
+12 # If you remove a line here THAT COMMIT WILL BE LOST.
+13 # However, if you remove everything, the rebase will be aborted.
+14 #```
+
+Here, one thing to remember is, the latest commit is shown second, as line number 2. Just remove the commit line that we don’t need. After saving this, we can see that the commit and the contents is removed from our local machine
+
+<b>Delete a remote commit</b>
+
+Once we have removed the local commit and it’s contents, we can push this changes to remote using git push command
+
+```git push origin +master```
+
+The (+) sign tells git to do a force push to master.
+
+```$ git push origin +npvrservice-production
+Total 0 (delta 0), reused 0 (delta 0)
+To github.com:corp/npvr-terraform.git
++ c4ecf7a…2190de8 npvrservice-production -> npvrservice-production (forced update)```
+
