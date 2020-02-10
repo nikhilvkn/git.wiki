@@ -7,18 +7,18 @@ Consider an example: I want to move file program.py to MiscPrograms folder in my
 `$ ls
  CoreDiskCheck/       DownloadLogs/   MiscPrograms/   README.md            WrapperScriptDocker/ program.py`
 
-`$ mv program.py MiscPrograms/<br>
- $ git status<br>
- On branch master<br>
- Your branch is up to date with 'origin/master'.<br>
- Changes not staged for commit:<br>
- (use "git add/rm <file>..." to update what will be committed)<br>
- (use "git checkout -- <file>..." to discard changes in working directory)<br>
- deleted:    ../program.py<br>
- <br>
- Untracked files:<br>
- (use "git add <file>..." to include in what will be committed)<br>
- ./`
+`$ mv program.py MiscPrograms/<br>`
+`$ git status<br>`
+`On branch master<br>`
+`Your branch is up to date with 'origin/master'.<br>`
+`Changes not staged for commit:<br>`
+`(use "git add/rm <file>..." to update what will be committed)<br>`
+`(use "git checkout -- <file>..." to discard changes in working directory)<br>`
+`deleted:    ../program.py<br>`
+`<br>`
+`Untracked files:<br>`
+`(use "git add <file>..." to include in what will be committed)<br>`
+`./`
 
 `$ git rm program.py`
 
