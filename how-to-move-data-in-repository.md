@@ -7,8 +7,8 @@ Consider an example: I want to move file program.py to MiscPrograms folder in my
 `$ ls
  CoreDiskCheck/       DownloadLogs/   MiscPrograms/   README.md            WrapperScriptDocker/ program.py`
 
-`$ mv program.py MiscPrograms/</br>
- $ $ git status</br>
+`$ mv program.py MiscPrograms/<br>
+ $ $ git status<br>
  On branch master
  Your branch is up to date with 'origin/master'.
  Changes not staged for commit:
