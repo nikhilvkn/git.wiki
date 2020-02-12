@@ -1,0 +1,21 @@
+There is a case where I want to make a local branch from remote. Say I want to contribute to a code which my friends are working on and I want to be a part of that. What are all the possibilities to achieve that? Let's discuss those here.
+
+My intention is to create a local branch out of the remote branch so that is tracked always.
+
+1) Use git --track option to create a branch from remote
+```
+$ git clone git@github.com:nikhilvkn/git.git
+$ git checkout --track origin/branch-name
+$ git add .
+$ git commit -m "message"
+$ git push
+```
+Since this branch is tracked, it's origin is understood by git, just push the updates
+
+2) Create branch while cloning git repository
+```
+$ git clone -b branch-name git@github.com:nikhilvkn/git.git
+$ git add .
+$ git commit -m "message"
+$ git push
+```
